@@ -6,6 +6,8 @@ title ASM SUITE PLAYER SITE - Central de Execucao
 set "PROJ_ROOT=%~dp0"
 if "%PROJ_ROOT:~-1%"=="\" set "PROJ_ROOT=%PROJ_ROOT:~0,-1%"
 for %%I in ("%PROJ_ROOT%\..") do set "ECO_ROOT=%%~fI"
+set "READER_BAT=%ECO_ROOT%\_0_INFRA\COMPONENTES_COMPARTILHADOS\markdown_reader\docs_launcher.bat"
+if not exist "%READER_BAT%" set "READER_BAT=%ECO_ROOT%\COMPONENTES_COMPARTILHADOS\markdown_reader\docs_launcher.bat"
 set "PORT=8091"
 cd /d "%PROJ_ROOT%"
 
@@ -52,8 +54,8 @@ pause
 goto :MENU
 
 :DO_START
-if exist "%ECO_ROOT%\_scripts\Iniciar_asm-suite-player-site.bat" (
-    call "%ECO_ROOT%\_scripts\Iniciar_asm-suite-player-site.bat"
+if exist "%ECO_ROOT%\_scripts\launchers\iniciar\Iniciar_asm-suite-player-site.bat" (
+    call "%ECO_ROOT%\_scripts\launchers\iniciar\Iniciar_asm-suite-player-site.bat"
     exit /b %ERRORLEVEL%
 )
 start "" "http://127.0.0.1:%PORT%/"
@@ -65,12 +67,10 @@ set "RC=0"
 for %%F in ("index.html" "contact.html" "privacy.html" "terms.html" "sitemap.xml" "pt\index.html") do (
     if exist "%PROJ_ROOT%\%%~F" (echo [OK] %%~F presente.) else (echo [ERRO] %%~F ausente. & set "RC=1")
 )
-set "READER_BAT=%ECO_ROOT%\COMPONENTES_COMPARTILHADOS\markdown_reader\docs_launcher.bat"
 if exist "%READER_BAT%" call "%READER_BAT%" --root "%PROJ_ROOT%" --check-links
 exit /b %RC%
 
 :DO_DOCS
-set "READER_BAT=%ECO_ROOT%\COMPONENTES_COMPARTILHADOS\markdown_reader\docs_launcher.bat"
 if exist "%READER_BAT%" (
     call "%READER_BAT%" --root "%PROJ_ROOT%" --ecosystem "%ECO_ROOT%"
     exit /b %ERRORLEVEL%

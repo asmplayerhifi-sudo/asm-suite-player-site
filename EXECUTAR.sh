@@ -3,11 +3,13 @@ set -euo pipefail
 
 PROJ_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ECO_ROOT="$(cd "$PROJ_ROOT/.." && pwd)"
+READER_SH="$ECO_ROOT/_0_INFRA/COMPONENTES_COMPARTILHADOS/markdown_reader/docs_launcher.sh"
+[ -f "$READER_SH" ] || READER_SH="$ECO_ROOT/COMPONENTES_COMPARTILHADOS/markdown_reader/docs_launcher.sh"
 PORT=8091
 cd "$PROJ_ROOT"
 
 open_docs() {
-    local launcher="$ECO_ROOT/COMPONENTES_COMPARTILHADOS/markdown_reader/docs_launcher.sh"
+    local launcher="$READER_SH"
     [ -f "$launcher" ] && bash "$launcher" --root "$PROJ_ROOT" --ecosystem "$ECO_ROOT"
 }
 
@@ -16,7 +18,7 @@ audit_site() {
     for f in index.html contact.html privacy.html terms.html sitemap.xml pt/index.html; do
         if [ -f "$PROJ_ROOT/$f" ]; then echo "[OK] $f"; else echo "[ERRO] $f ausente"; rc=1; fi
     done
-    local launcher="$ECO_ROOT/COMPONENTES_COMPARTILHADOS/markdown_reader/docs_launcher.sh"
+    local launcher="$READER_SH"
     [ -f "$launcher" ] && bash "$launcher" --root "$PROJ_ROOT" --check-links || true
     return $rc
 }
