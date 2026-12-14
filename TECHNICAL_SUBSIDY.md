@@ -1,6 +1,6 @@
 # SUBSÍDIO TÉCNICO — ASM Suite Player Website (`asm-suite-player-site`)
 
-> Documento estritamente factual baseado na leitura integral dos **19 arquivos** do repositório `C:\DEV\APPS\asm-suite-player-site` e em verificação cruzada pontual com o repositório local do produto ASM (`C:\DEV\APPS\music_center`). Nenhuma alteração de código foi realizada.
+> Documento estritamente factual baseado na leitura integral dos **19 arquivos** do repositório `asm-suite-player-site` e em verificação cruzada pontual com o repositório irmão do produto ASM (`../music_center`). Nenhuma alteração de código foi realizada.
 
 ---
 
@@ -134,8 +134,8 @@ Toda a lógica JavaScript executa em um único listener `document.addEventListen
 - **Analytics / Cookies / Formulários:** Nenhum script de analytics, cookie banner ou endpoint de formulário (`<form>`) está integrado ao site.
 - **Links de Distribuição:** Não há links de download direto (APK, Windows installer, GitHub Releases), Google Play Store ou Microsoft Store em nenhuma página.
 
-### 6.2 Consistência Factual com o Produto ASM (`C:\DEV\APPS\music_center`)
-Cruzamento direto com os arquivos do aplicativo Flutter/C++ **ASM — Audio State Machine** em `C:\DEV\APPS\music_center`:
+### 6.2 Consistência Factual com o Produto ASM (`../music_center`)
+Cruzamento direto com os arquivos do aplicativo Flutter/C++ **ASM — Audio State Machine** em `../music_center`:
 
 | Tema Declarado no Site | Evidência Verificada no Código do Produto (`music_center`) | Situação |
 |---|---|---|
@@ -217,4 +217,4 @@ Cruzamento direto com os arquivos do aplicativo Flutter/C++ **ASM — Audio Stat
 ## 9. Limitações da Análise
 
 - **Análise puramente estática e offline:** Não foi executado navegador real, Lighthouse, validadores W3C ou testes de responsividade em runtime; não foram feitas requisições HTTP para testar a disponibilidade ou status (`200`/`404`) de URLs externas (`github.com/AndersonFCanel/ASM-Suite-Player`, links Google, Google Fonts e `cdnjs`).
-- **Comparação com o produto ASM (`C:\DEV\APPS\music_center`):** Limitada à leitura pontual de `pubspec.yaml`, `LICENSE`, `git remote`, `google_drive_auth.dart`, `crypto_service.dart`, `db_helper.dart`, `app_en.arb` e ocorrências de serviços HTTP em `lib/`, sem auditar binários compilados ou código nativo Android/Windows de terceiros.
+- **Comparação com o produto ASM (`../music_center`):** Limitada à leitura pontual de `pubspec.yaml`, `LICENSE`, `git remote`, `google_drive_auth.dart`, `crypto_service.dart`, `db_helper.dart`, `app_en.arb` e ocorrências de serviços HTTP em `lib/`, sem auditar binários compilados ou código nativo Android/Windows de terceiros.
