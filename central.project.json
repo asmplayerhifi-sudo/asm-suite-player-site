@@ -1,0 +1,14 @@
+{
+  "slug": "asm-suite-player-site",
+  "name": "ASM Suite Player Site",
+  "category": "Portal Institucional",
+  "stack": "HTML / CSS / JS Estático",
+  "docs_roots": ["."],
+  "ports": [8091],
+  "operations": [
+    {"cli": "--start", "label": "Iniciar servidor estatico local (:8091)"},
+    {"cli": "--audit", "label": "Validar HTML/assets e links Markdown"},
+    {"cli": "--docs", "label": "Abrir Leitor Markdown Offline"},
+    {"cli": "--diag", "label": "Diagnostico Python / Porta 8091"}
+  ]
+}
