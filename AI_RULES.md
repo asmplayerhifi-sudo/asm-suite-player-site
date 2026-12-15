@@ -33,9 +33,10 @@
   - Não manter variáveis CSS não utilizadas, seletores órfãos, classes referenciadas no HTML sem definição no CSS, regras CSS com sintaxe inválida ou assets de imagem não referenciados sem finalidade.
   - Remover scripts temporários, comentários obsoletos e duplicações desnecessárias ao editar qualquer arquivo.
 - **Revisão integral do arquivo alterado:** Qualquer modificação em um arquivo exige revisão completa desse arquivo (tags, atributos, seletores, comentários e impactos nos dois idiomas).
-- **Sincronização documental:**
-  - Ao adicionar, renomear ou remover páginas, atualizar obrigatoriamente `sitemap.xml`, links de navegação, rodapés e `README.md`.
-  - Ao alterar arquitetura, fluxos ou integrações relevantes do site, atualizar `TECHNICAL_SUBSIDY.md` para refletir o estado real do código.
+- **Sincronização documental e links de navegação:**
+  - Ao adicionar, renomear ou remover páginas, atualizar obrigatoriamente `sitemap.xml`, links de navegação, rodapés e [`README.md`](README.md).
+  - Ao alterar arquitetura, fluxos ou integrações relevantes do site, atualizar [`TECHNICAL_SUBSIDY.md`](TECHNICAL_SUBSIDY.md) para refletir o estado real do código.
+  - Sempre que um documento Markdown referenciar outro documento (por nome, caminho ou contexto), incluir link de navegação relativo funcional (`[...](caminho.md)`).
 
 ---
 
@@ -100,7 +101,7 @@ Nenhuma alteração no site pode ser dada como concluída sem cumprir **todos** 
 4. **Conferência documental:**
    - Encoding UTF-8 sem BOM confirmado nos arquivos alterados.
    - Paridade EN/PT-BR confirmada.
-   - `TECHNICAL_SUBSIDY.md` atualizado se houver mudança estrutural/funcional.
+   - [`TECHNICAL_SUBSIDY.md`](TECHNICAL_SUBSIDY.md) atualizado se houver mudança estrutural/funcional.
 
 ---
 
@@ -109,5 +110,5 @@ Nenhuma alteração no site pode ser dada como concluída sem cumprir **todos** 
 1. **Ler antes de agir:** Inspecionar os arquivos-alvo (EN, PT-BR, CSS, JS e configs relacionados) antes de propor ou aplicar mudanças.
 2. **Não extrapolar nem assumir:** Nunca afirmar que um link externo, build visual ou comportamento em navegador funciona sem tê-lo executado/verificado; declarar explicitamente qualquer limitação de ambiente (ex.: ausência de rede ou browser).
 3. **Manter simetria bilíngue:** Qualquer alteração de conteúdo, navegação ou metadados em um idioma deve ser avaliada e aplicada no idioma par, salvo instrução explícita em contrário.
-4. **Respeitar a separação documental:** Regras e padrões normativos pertencem a `AI_RULES.md`; fatos técnicos, inventário e diagnósticos do código pertencem a `TECHNICAL_SUBSIDY.md`.
+4. **Respeitar a separação documental:** Regras e padrões normativos pertencem a [`AI_RULES.md`](AI_RULES.md); fatos técnicos, inventário e diagnósticos do código pertencem a [`TECHNICAL_SUBSIDY.md`](TECHNICAL_SUBSIDY.md). Toda referência a outro documento deve incluir link de navegação relativo.
 5. **Comunicação objetiva:** Reportar apenas caminhos alterados, verificações executadas, resultados observados e eventuais pendências reais.
